@@ -1,23 +1,542 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prueba</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #ffffff;
-      color: #000000;
-      font-family: sans-serif;
-    }
-    body {
-      padding: 24px;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qubit | Desarrollo de Software</title>
+  <meta name="description" content="Innovación y desarrollo de software a tu medida. Transformamos ideas en soluciones digitales con Qubit.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  funciono
+<body class="antialiased relative selection:bg-white selection:text-black flex flex-col min-h-screen">
+
+  <!-- Ambient Effects -->
+  <div class="grain"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Header / Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group z-50">
+        <div class="relative mt-1 w-10 h-10 flex items-center justify-center group z-50">
+          <svg class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[80px] h-[80px] pointer-events-none z-0 opacity-40 transition-all duration-700 group-hover:scale-110 group-hover:opacity-100" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 50 25 L 50 15 L 65 15" />
+            <circle cx="65" cy="15" r="3" fill="white" stroke="none" />
+            <path d="M 75 50 L 85 50 L 85 65" />
+            <circle cx="85" cy="65" r="3" fill="white" stroke="none" />
+            <path d="M 25 50 L 15 50 L 15 35" />
+            <circle cx="15" cy="35" r="3" fill="white" stroke="none" />
+            <path d="M 50 75 L 50 85 L 35 85" />
+            <circle cx="35" cy="85" r="3" fill="white" stroke="none" />
+            <path d="M 68 68 L 80 80 L 90 80" />
+            <circle cx="90" cy="80" r="3" fill="white" stroke="none" />
+          </svg>
+          <div class="w-10 h-10 flex items-center justify-center relative logo-cube z-10 drop-shadow-[0_0_10px_rgba(0,0,0,1)]">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="#0a0a0a" />
+              <line x1="50" y1="50" x2="50" y2="10" />
+              <line x1="50" y1="50" x2="85" y2="70" />
+              <line x1="50" y1="50" x2="15" y2="70" />
+              <circle cx="50" cy="10" r="6" fill="white" stroke="none"/>
+              <circle cx="85" cy="30" r="6" fill="white" stroke="none"/>
+              <circle cx="85" cy="70" r="6" fill="white" stroke="none"/>
+              <circle cx="50" cy="90" r="6" fill="white" stroke="none"/>
+              <circle cx="15" cy="70" r="6" fill="white" stroke="none"/>
+              <circle cx="15" cy="30" r="6" fill="white" stroke="none"/>
+              <g class="logo-inner" style="transform-origin: 50px 50px;">
+                <circle cx="50" cy="50" r="8" fill="white" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <span class="text-2xl font-bold tracking-widest uppercase font-display">Qubit</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="index.html" class="text-white transition-colors duration-300">Inicio</a>
+        <a href="servicios.html" class="hover:text-white transition-colors duration-300">Servicios</a>
+        <a href="#portafolio" class="hover:text-white transition-colors duration-300">Proyectos</a>
+        <a href="nosotros.html" class="hover:text-white transition-colors duration-300">Nosotros</a>
+        <a href="equipo.html" class="hover:text-white transition-colors duration-300">Equipo</a>
+        <a href="contacto.html" class="px-6 py-2.5 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-transform hover:scale-105 duration-300">Contáctanos</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-2xl text-white focus:outline-none z-50 relative" aria-label="Toggle menu">
+        <div class="w-6 h-5 flex flex-col justify-between items-center overflow-hidden">
+          <span class="w-full h-[2px] bg-white transition-transform duration-300 origin-left"></span>
+          <span class="w-full h-[2px] bg-white transition-transform duration-300"></span>
+          <span class="w-full h-[2px] bg-white transition-transform duration-300 origin-left"></span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Mobile Fullscreen Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 w-full h-screen glass flex flex-col items-center justify-center gap-8 z-40">
+      <a href="index.html" class="mobile-link text-3xl font-display font-medium text-white transition-colors">Inicio</a>
+      <a href="servicios.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Servicios</a>
+      <a href="#portafolio" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Proyectos</a>
+      <a href="nosotros.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Nosotros</a>
+      <a href="equipo.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Equipo</a>
+      <a href="contacto.html" class="mobile-link text-xl text-black bg-white px-8 py-4 rounded-full font-semibold mt-4 shadow-[0_0_30px_rgba(255,255,255,0.2)]">Contáctanos</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-grow">
+    <!-- 1. HERO SECTION -->
+    <section class="pt-36 pb-20 md:pt-44 md:pb-28 px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
+        <div class="space-y-6 md:space-y-8 z-10 reveal text-center lg:text-left">
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border text-xs font-medium uppercase tracking-widest mx-auto lg:mx-0" style="border-color: var(--line); background: rgba(255,255,255,0.03);">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <span>Innovación a tu medida</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] font-display text-gradient">
+            Transformamos ideas en soluciones digitales.
+          </h1>
+
+          <p class="text-base sm:text-lg md:text-xl leading-relaxed text-zinc-400 max-w-xl mx-auto lg:mx-0 font-light">
+            Diseñamos y desarrollamos software empresarial a medida, automatización de procesos y plataformas web modernas impulsadas por Inteligencia Artificial.
+          </p>
+
+          <div class="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-4 pt-2">
+            <a href="#cotizador" class="px-8 py-4 rounded-full btn-primary text-center">Cotizar mi proyecto</a>
+            <a href="#portafolio" class="px-8 py-4 rounded-full btn-outline text-center">Ver casos reales</a>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-zinc-500">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-check text-white"></i> Diagnóstico sin costo</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-check text-white"></i> Código 100% propietario</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-check text-white"></i> Trato directo con ingenieros</span>
+          </div>
+        </div>
+
+        <div class="flex justify-center items-center py-10 lg:py-0 reveal delay-200">
+          <div class="cube-container">
+            <div class="cube">
+              <div class="cube-face cube-front"></div>
+              <div class="cube-face cube-back"></div>
+              <div class="cube-face cube-right"></div>
+              <div class="cube-face cube-left"></div>
+              <div class="cube-face cube-top"></div>
+              <div class="cube-face cube-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. METRICS & STACK STRIP -->
+    <section class="py-10 border-y" style="border-color: var(--line); background: rgba(10,10,10,0.5);">
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div class="reveal">
+            <p class="text-3xl md:text-4xl font-bold font-display text-white">+8</p>
+            <p class="text-xs md:text-sm text-zinc-500 mt-1">Sistemas &amp; plataformas construidas</p>
+          </div>
+          <div class="reveal delay-100">
+            <p class="text-3xl md:text-4xl font-bold font-display text-white">100%</p>
+            <p class="text-xs md:text-sm text-zinc-500 mt-1">Diseño adaptable (Móvil &amp; PC)</p>
+          </div>
+          <div class="reveal delay-200">
+            <p class="text-3xl md:text-4xl font-bold font-display text-white">24/7</p>
+            <p class="text-xs md:text-sm text-zinc-500 mt-1">Despliegue en Linux / Cloud con SSL</p>
+          </div>
+          <div class="reveal delay-300">
+            <p class="text-3xl md:text-4xl font-bold font-display text-white">&lt; 24h</p>
+            <p class="text-xs md:text-sm text-zinc-500 mt-1">Respuesta y propuesta técnica</p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono text-zinc-400" style="border-color: var(--line);">
+          <span class="px-3 py-1.5 rounded-md skill-tag">React</span>
+          <span class="px-3 py-1.5 rounded-md skill-tag">Vue 3 &amp; TypeScript</span>
+          <span class="px-3 py-1.5 rounded-md skill-tag">Laravel / PHP</span>
+          <span class="px-3 py-1.5 rounded-md skill-tag">Python</span>
+          <span class="px-3 py-1.5 rounded-md skill-tag">PostgreSQL &amp; MySQL</span>
+          <span class="px-3 py-1.5 rounded-md skill-tag">Linux &amp; Docker</span>
+          <span class="px-3 py-1.5 rounded-md skill-tag">Integración IA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOLUCIONES BENTO -->
+    <section id="soluciones" class="py-24 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16 reveal">
+          <div class="max-w-2xl space-y-3">
+            <h2 class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold text-zinc-500">Soluciones</h2>
+            <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-display text-gradient">Expertise Tecnológica</h3>
+          </div>
+          <a href="servicios.html" class="text-sm font-medium text-zinc-300 hover:text-white transition flex items-center gap-2">
+            <span>Ver todos los servicios</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-7 glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal">
+            <div class="space-y-4">
+              <div class="text-3xl text-white mb-4"><i class="fa-solid fa-server drop-shadow-[0_0_10px_rgba(255,255,255,0.35)]"></i></div>
+              <h4 class="text-2xl font-bold font-display">Sistemas de Gestión a Medida</h4>
+              <p class="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
+                Software administrativo, médico, logístico y control industrial con roles de usuario (RBAC), bases de datos robustas, auditoría y reportes oficiales en PDF.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--line);">
+              <span class="text-xs font-mono text-zinc-500">Roles • Multi-área • Reportes</span>
+              <a href="contacto.html?service=Sistema%20Web%20%2F%20Gesti%C3%B3n%20a%20Medida" class="text-xs font-semibold text-white hover:underline">Solicitar propuesta →</a>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal delay-100">
+            <div class="space-y-4">
+              <div class="text-3xl text-white mb-4"><i class="fa-solid fa-laptop-code drop-shadow-[0_0_10px_rgba(255,255,255,0.35)]"></i></div>
+              <h4 class="text-2xl font-bold font-display">Desarrollo Web &amp; Landings</h4>
+              <p class="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
+                Sitios corporativos rápidos y elegantes diseñados para posicionar tu marca y convertir visitantes en clientes reales.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t flex items-center justify-between" style="border-color: var(--line);">
+              <span class="text-xs font-mono text-zinc-500">Entrega en 1–2 semanas</span>
+              <a href="contacto.html?service=Landing%20%2F%20Web%20Corporativa" class="text-xs font-semibold text-white hover:underline">Cotizar web →</a>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal">
+            <div class="space-y-4">
+              <div class="text-3xl text-white mb-4"><i class="fa-solid fa-brain drop-shadow-[0_0_10px_rgba(255,255,255,0.35)]"></i></div>
+              <h4 class="text-2xl font-bold font-display">Integración IA</h4>
+              <p class="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
+                Aceleramos tus flujos de trabajo conectando modelos y APIs de Inteligencia Artificial directamente a los datos de tu negocio.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t flex items-center justify-between" style="border-color: var(--line);">
+              <span class="text-xs font-mono text-zinc-500">Asistentes • Automatización</span>
+              <a href="contacto.html?service=Automatizaci%C3%B3n%20%26%20IA" class="text-xs font-semibold text-white hover:underline">Integrar IA →</a>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal delay-100">
+            <div class="space-y-4">
+              <div class="text-3xl text-white mb-4"><i class="fa-solid fa-network-wired drop-shadow-[0_0_10px_rgba(255,255,255,0.35)]"></i></div>
+              <h4 class="text-2xl font-bold font-display">Servidores Linux &amp; Despliegue Seguro</h4>
+              <p class="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
+                Configuramos tu infraestructura en la nube o en servidores locales con Debian/Ubuntu, SSL, dominios, respaldos automáticos y alta disponibilidad.
+              </p>
+            </div>
+            <div class="pt-6 mt-6 border-t flex items-center justify-between" style="border-color: var(--line);">
+              <span class="text-xs font-mono text-zinc-500">Linux • Nginx • PostgreSQL • SSL</span>
+              <a href="contacto.html?service=Servidores%20Linux%20%2F%20Infraestructura" class="text-xs font-semibold text-white hover:underline">Consultar →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PORTAFOLIO / CASOS REALES -->
+    <section id="portafolio" class="py-24 px-6 border-t" style="border-color: var(--line);">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal">
+          <h2 class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold text-zinc-500">Portafolio</h2>
+          <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-display text-gradient">Sistemas construidos por nuestro equipo</h3>
+          <p class="text-zinc-400 text-sm md:text-lg font-light">Experiencia real desarrollando plataformas para operaciones industriales, salud, logística y educación.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <article class="glass-card rounded-3xl p-7 md:p-9 space-y-5 reveal">
+            <div class="rounded-2xl border p-4 space-y-3" style="border-color: var(--line); background: #070707;">
+              <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--line);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                  <span class="text-[11px] font-mono text-zinc-500 ml-2">operaciones-corporativas</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono border text-zinc-300" style="border-color: var(--line);">RBAC • Multi-Área</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="p-2.5 rounded-xl border" style="border-color: var(--line); background: rgba(255,255,255,0.02);">
+                  <p class="text-[10px] text-zinc-500">Permisos</p>
+                  <p class="text-base font-bold text-white font-mono">142</p>
+                </div>
+                <div class="p-2.5 rounded-xl border" style="border-color: var(--line); background: rgba(255,255,255,0.02);">
+                  <p class="text-[10px] text-zinc-500">Áreas</p>
+                  <p class="text-base font-bold text-white font-mono">10</p>
+                </div>
+                <div class="p-2.5 rounded-xl border" style="border-color: var(--line); background: rgba(255,255,255,0.02);">
+                  <p class="text-[10px] text-zinc-500">Reportes</p>
+                  <p class="text-base font-bold text-white font-mono">PDF</p>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500">
+              <span>OPERACIONES INDUSTRIALES</span>
+              <span>Laravel • Vue 3 • PostgreSQL</span>
+            </div>
+            <h4 class="text-xl md:text-2xl font-bold font-display">Plataforma de Administración de Operaciones y Permisos</h4>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">
+              Sistema corporativo con flujos de aprobación por niveles, control granular de permisos por área, auditoría completa, alertas por correo y generación de reportes oficiales.
+            </p>
+          </article>
+
+          <article class="glass-card rounded-3xl p-7 md:p-9 space-y-5 reveal delay-100">
+            <div class="rounded-2xl border p-4 space-y-3" style="border-color: var(--line); background: #070707;">
+              <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--line);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                  <span class="text-[11px] font-mono text-zinc-500 ml-2">gestion-clinica</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono border text-zinc-300" style="border-color: var(--line);">Salud Digital</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="p-2.5 rounded-xl border" style="border-color: var(--line); background: rgba(255,255,255,0.02);">
+                  <p class="text-[10px] text-zinc-500">Consultas</p>
+                  <p class="text-base font-bold text-white font-mono">38/día</p>
+                </div>
+                <div class="p-2.5 rounded-xl border" style="border-color: var(--line); background: rgba(255,255,255,0.02);">
+                  <p class="text-[10px] text-zinc-500">Pacientes</p>
+                  <p class="text-base font-bold text-white font-mono">+2.4k</p>
+                </div>
+                <div class="p-2.5 rounded-xl border" style="border-color: var(--line); background: rgba(255,255,255,0.02);">
+                  <p class="text-[10px] text-zinc-500">Búsqueda</p>
+                  <p class="text-base font-bold text-white font-mono">&lt;0.2s</p>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500">
+              <span>SECTOR SALUD</span>
+              <span>React • API • SQL</span>
+            </div>
+            <h4 class="text-xl md:text-2xl font-bold font-display">Sistema Web Integral para Clínica Médica</h4>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">
+              Digitalización de historias médicas, agenda de citas por especialidad y panel ágil para recepción y personal médico.
+            </p>
+          </article>
+
+          <article class="glass-card rounded-3xl p-7 md:p-9 space-y-3 reveal">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500">
+              <span>LOGÍSTICA &amp; TRANSPORTE</span>
+              <span>React • JavaScript • MySQL</span>
+            </div>
+            <h4 class="text-xl md:text-2xl font-bold font-display">Control Operativo de Flota de Camiones</h4>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">
+              Administración de unidades recolectoras, asignación de rutas, control de mantenimientos y disponibilidad diaria de la flota.
+            </p>
+          </article>
+
+          <article class="glass-card rounded-3xl p-7 md:p-9 space-y-3 reveal delay-100">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500">
+              <span>EDUCACIÓN &amp; EVENTOS</span>
+              <span>Python • Web • MySQL</span>
+            </div>
+            <h4 class="text-xl md:text-2xl font-bold font-display">Gestión de Expoferias, Portales y Catálogos Digitales</h4>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">
+              Portales institucionales modernos, registro automatizado para eventos y buscadores web de catálogos bibliográficos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROCESO DE TRABAJO -->
+    <section id="proceso" class="py-24 px-6 border-t" style="border-color: var(--line);">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl space-y-3 mb-14 reveal">
+          <h2 class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold text-zinc-500">Metodología</h2>
+          <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-gradient">Cómo trabajamos</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card rounded-3xl p-7 space-y-4 reveal">
+            <span class="text-xs font-mono px-3 py-1 rounded-full border text-zinc-300" style="border-color: var(--line);">01</span>
+            <h4 class="text-xl font-bold font-display">Diagnóstico</h4>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">Analizamos tu requerimiento sin costo y definimos la solución más rentable para tu negocio.</p>
+          </div>
+          <div class="glass-card rounded-3xl p-7 space-y-4 reveal delay-100">
+            <span class="text-xs font-mono px-3 py-1 rounded-full border text-zinc-300" style="border-color: var(--line);">02</span>
+            <h4 class="text-xl font-bold font-display">Propuesta &amp; UI</h4>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">Entregamos alcance claro, cronograma por etapas, presupuesto cerrado y prototipo visual.</p>
+          </div>
+          <div class="glass-card rounded-3xl p-7 space-y-4 reveal delay-200">
+            <span class="text-xs font-mono px-3 py-1 rounded-full border text-zinc-300" style="border-color: var(--line);">03</span>
+            <h4 class="text-xl font-bold font-display">Desarrollo Ágil</h4>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">Avances semanales desplegados en un enlace de prueba para que valides todo desde tu navegador.</p>
+          </div>
+          <div class="glass-card rounded-3xl p-7 space-y-4 reveal delay-300">
+            <span class="text-xs font-mono px-3 py-1 rounded-full border text-zinc-300" style="border-color: var(--line);">04</span>
+            <h4 class="text-xl font-bold font-display">Despliegue</h4>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">Instalación en producción con SSL, capacitación a tu personal y soporte post-lanzamiento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COTIZADOR INTERACTIVO -->
+    <section id="cotizador" class="py-24 px-6 border-t" style="border-color: var(--line);">
+      <div class="max-w-4xl mx-auto">
+        <div id="project-estimator" class="glass-card rounded-3xl p-7 sm:p-10 md:p-12 space-y-8 reveal">
+          <div class="space-y-3 text-center sm:text-left">
+            <h2 class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold text-zinc-500">Cotizador Rápido</h2>
+            <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold font-display text-gradient">Estima tu proyecto en 3 clics</h3>
+            <p class="text-sm md:text-base text-zinc-400 font-light">Selecciona las opciones para armar tu solicitud y enviarla en un clic.</p>
+          </div>
+
+          <div class="space-y-6">
+            <div class="space-y-3">
+              <label class="text-xs font-mono uppercase tracking-wider text-zinc-500">1. Tipo de solución</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" class="quote-chip rounded-2xl px-4 py-3.5 text-left text-sm" data-group="type" data-value="Landing / Web Corporativa">Landing / Web Corporativa</button>
+                <button type="button" class="quote-chip selected rounded-2xl px-4 py-3.5 text-left text-sm" data-group="type" data-value="Sistema Web / Gestión a Medida">Sistema Web / Gestión a Medida</button>
+                <button type="button" class="quote-chip rounded-2xl px-4 py-3.5 text-left text-sm" data-group="type" data-value="Automatización & IA">Automatización &amp; Agentes IA</button>
+                <button type="button" class="quote-chip rounded-2xl px-4 py-3.5 text-left text-sm" data-group="type" data-value="E-Commerce / Plataforma SaaS">E-Commerce / Plataforma SaaS</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label class="text-xs font-mono uppercase tracking-wider text-zinc-500">2. Etapa actual</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" class="quote-chip selected rounded-2xl px-4 py-3 text-sm" data-group="stage" data-value="Idea lista para iniciar">Idea lista para iniciar</button>
+                <button type="button" class="quote-chip rounded-2xl px-4 py-3 text-sm" data-group="stage" data-value="Modernizar sistema actual">Modernizar sistema actual</button>
+                <button type="button" class="quote-chip rounded-2xl px-4 py-3 text-sm" data-group="stage" data-value="Ampliar funciones / Soporte">Ampliar funciones</button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label class="text-xs font-mono uppercase tracking-wider text-zinc-500">3. Plazo deseado</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" class="quote-chip rounded-2xl px-4 py-3 text-sm" data-group="timeline" data-value="Lo antes posible (Urgente)">Lo antes posible</button>
+                <button type="button" class="quote-chip selected rounded-2xl px-4 py-3 text-sm" data-group="timeline" data-value="1 a 2 meses">1 a 2 meses</button>
+                <button type="button" class="quote-chip rounded-2xl px-4 py-3 text-sm" data-group="timeline" data-value="Flexible / Por etapas">Flexible / Por etapas</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="estimator-summary" class="p-5 rounded-2xl border" style="border-color: var(--line); background: #080808;"></div>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a id="estimator-wa-btn" href="https://wa.me/584125855123" target="_blank" rel="noopener" class="flex-1 py-4 px-6 rounded-full btn-primary text-center flex items-center justify-center gap-2.5">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Cotizar por WhatsApp</span>
+            </a>
+            <a id="estimator-form-btn" href="contacto.html" class="py-4 px-6 rounded-full btn-outline text-center flex items-center justify-center gap-2">
+              <i class="fa-regular fa-envelope"></i>
+              <span>Usar formulario</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="py-24 px-6 border-t" style="border-color: var(--line);">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center space-y-3 mb-12 reveal">
+          <h2 class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold text-zinc-500">Dudas Comunes</h2>
+          <h3 class="text-3xl sm:text-4xl font-bold font-display text-gradient">Preguntas Frecuentes</h3>
+        </div>
+
+        <div class="space-y-4">
+          <div class="faq-item open glass-card rounded-2xl p-6 reveal">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+              <span class="font-display font-semibold text-base md:text-lg">¿Cómo se manejan los pagos de un proyecto?</span>
+              <i class="fa-solid fa-plus faq-icon transition-transform text-zinc-500"></i>
+            </button>
+            <div class="faq-content">
+              <p class="pt-4 text-sm text-zinc-400 leading-relaxed font-light">
+                Trabajamos por etapas claras: un porcentaje inicial al aprobar el alcance y pagos por hitos conforme validas avances reales funcionando en nuestro servidor de pruebas.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card rounded-2xl p-6 reveal">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+              <span class="font-display font-semibold text-base md:text-lg">¿El código y la base de datos quedan siendo propiedad de mi empresa?</span>
+              <i class="fa-solid fa-plus faq-icon transition-transform text-zinc-500"></i>
+            </button>
+            <div class="faq-content">
+              <p class="pt-4 text-sm text-zinc-400 leading-relaxed font-light">
+                Sí, al 100%. Entregamos un activo propio de tu negocio sin mensualidades forzadas por cantidad de usuarios.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card rounded-2xl p-6 reveal">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+              <span class="font-display font-semibold text-base md:text-lg">¿Incluyen servidor, dominio y despliegue en internet?</span>
+              <i class="fa-solid fa-plus faq-icon transition-transform text-zinc-500"></i>
+            </button>
+            <div class="faq-content">
+              <p class="pt-4 text-sm text-zinc-400 leading-relaxed font-light">
+                Sí. Dejamos tu plataforma publicada en la nube o en tu propio servidor local Linux con certificado HTTPS, respaldos automáticos y monitoreo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Original Monochrome Footer -->
+  <footer class="py-8 md:py-10 border-t relative z-10 mt-auto" style="border-color: var(--line); background: var(--bg-glass);">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="flex items-center justify-center md:justify-start gap-3 w-full md:w-auto">
+        <div class="relative mt-1 w-6 h-6 flex items-center justify-center group z-50">
+          <svg class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[48px] h-[48px] pointer-events-none z-0 opacity-40 transition-all duration-700 group-hover:scale-110 group-hover:opacity-100" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 50 25 L 50 15 L 65 15" />
+            <circle cx="65" cy="15" r="3" fill="white" stroke="none" />
+            <path d="M 75 50 L 85 50 L 85 65" />
+            <circle cx="85" cy="65" r="3" fill="white" stroke="none" />
+            <path d="M 25 50 L 15 50 L 15 35" />
+            <circle cx="15" cy="35" r="3" fill="white" stroke="none" />
+            <path d="M 50 75 L 50 85 L 35 85" />
+            <circle cx="35" cy="85" r="3" fill="white" stroke="none" />
+            <path d="M 68 68 L 80 80 L 90 80" />
+            <circle cx="90" cy="80" r="3" fill="white" stroke="none" />
+          </svg>
+          <div class="w-6 h-6 flex items-center justify-center relative z-10 drop-shadow-[0_0_10px_rgba(0,0,0,1)]">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="#0a0a0a" />
+              <line x1="50" y1="50" x2="50" y2="10" />
+              <line x1="50" y1="50" x2="85" y2="70" />
+              <line x1="50" y1="50" x2="15" y2="70" />
+              <circle cx="50" cy="10" r="6" fill="white" stroke="none"/>
+              <circle cx="85" cy="30" r="6" fill="white" stroke="none"/>
+              <circle cx="85" cy="70" r="6" fill="white" stroke="none"/>
+              <circle cx="50" cy="90" r="6" fill="white" stroke="none"/>
+              <circle cx="15" cy="70" r="6" fill="white" stroke="none"/>
+              <circle cx="15" cy="30" r="6" fill="white" stroke="none"/>
+              <circle cx="50" cy="50" r="8" fill="white" stroke="none"/>
+            </svg>
+          </div>
+        </div>
+        <span class="text-white font-bold tracking-widest font-display text-sm uppercase">Qubit Corp</span>
+      </div>
+      <p class="text-zinc-500 text-xs md:text-sm w-full md:w-auto">&copy; 2026 Qubit. Todos los derechos reservados.</p>
+      <div class="flex gap-6 text-lg md:text-xl text-zinc-500 w-full md:w-auto justify-center md:justify-end">
+        <a href="https://wa.me/584125855123" target="_blank" rel="noopener" class="hover:text-white transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:handerg2005@gmail.com" class="hover:text-white transition-colors" aria-label="Correo"><i class="fa-regular fa-envelope"></i></a>
+        <a href="contacto.html" class="hover:text-white transition-colors" aria-label="Contacto"><i class="fa-solid fa-arrow-up-right-from-square text-base"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Monochrome Floating WhatsApp -->
+  <a href="https://wa.me/584125855123?text=Hola%20Qubit%2C%20vengo%20de%20su%20p%C3%A1gina%20web%20y%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(255,255,255,0.28)] transition-transform duration-300 z-50 hover:bg-zinc-200 hover:scale-110">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <button id="back-to-top" class="fixed bottom-20 right-6 md:bottom-24 md:right-8 w-11 h-11 border text-white rounded-full flex items-center justify-center text-base transform scale-0 transition-transform duration-300 z-50 hover:bg-white hover:text-black" style="border-color: var(--line); background: rgba(15,15,15,0.85);" aria-label="Volver arriba">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="main.js"></script>
 </body>
 </html>
