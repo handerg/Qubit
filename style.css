@@ -372,10 +372,6 @@ textarea:focus-visible {
   animation: spin3D 20s linear infinite;
 }
 
-.cube-stage:hover .cube {
-  animation-duration: 12s;
-}
-
 .cube-face {
   position: absolute;
   width: 100%;
