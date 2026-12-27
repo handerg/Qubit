@@ -1,6 +1,39 @@
 // Qubit Web - Monochrome Edition
 (function () {
-  const WHATSAPP_MAIN = '584125855123'; // Hander Gonzalez
+  const WHATSAPP_TEAM = [
+    { name: 'Diego', phone: '584249056422' },
+    { name: 'Hander', phone: '584125855123' }
+  ];
+
+  const getRandomWhatsApp = () =>
+    WHATSAPP_TEAM[Math.floor(Math.random() * WHATSAPP_TEAM.length)];
+
+  // Randomize generic WhatsApp links (floating button, footer, estimator) on every click
+  document.querySelectorAll('.wa-random').forEach((link) => {
+    link.addEventListener('click', () => {
+      const target = getRandomWhatsApp();
+      link.href = link.href.replace(/wa\.me\/\d+/, `wa.me/${target.phone}`);
+    });
+  });
+
+  // 0. Header Scroll State & Reading Progress Bar
+  const header = document.querySelector('header.glass');
+  const progressBar = document.getElementById('scroll-progress');
+
+  const handleScrollUI = () => {
+    const scrollTop = window.scrollY;
+    if (header) {
+      header.classList.toggle('scrolled', scrollTop > 24);
+    }
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+    }
+  };
+
+  window.addEventListener('scroll', handleScrollUI, { passive: true });
+  handleScrollUI();
 
   // 1. Mobile Menu Toggle
   const menuBtn = document.getElementById('menu-btn');
@@ -9,32 +42,29 @@
   if (menuBtn && mobileMenu) {
     const spans = menuBtn.querySelectorAll('span');
 
-    const toggleMenu = () => {
-      const isOpen = mobileMenu.classList.contains('open');
-      if (isOpen) {
-        mobileMenu.classList.remove('open');
-        document.body.style.overflow = '';
-        if (spans.length === 3) {
-          spans[0].style.transform = 'rotate(0) translate(0)';
-          spans[1].style.opacity = '1';
-          spans[2].style.transform = 'rotate(0) translate(0)';
-        }
-      } else {
-        mobileMenu.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        if (spans.length === 3) {
-          spans[0].style.transform = 'rotate(45deg) translate(2px, -2px)';
-          spans[1].style.opacity = '0';
-          spans[2].style.transform = 'rotate(-45deg) translate(2px, 2px)';
-        }
+    const setMenuState = (open) => {
+      mobileMenu.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      menuBtn.setAttribute('aria-expanded', String(open));
+      if (spans.length === 3) {
+        spans[0].style.transform = open ? 'rotate(45deg) translate(2px, -2px)' : 'rotate(0) translate(0)';
+        spans[1].style.opacity = open ? '0' : '1';
+        spans[2].style.transform = open ? 'rotate(-45deg) translate(2px, 2px)' : 'rotate(0) translate(0)';
       }
     };
+
+    const toggleMenu = () => setMenuState(!mobileMenu.classList.contains('open'));
 
     menuBtn.addEventListener('click', toggleMenu);
     document.querySelectorAll('.mobile-link').forEach((link) => {
       link.addEventListener('click', () => {
-        if (mobileMenu.classList.contains('open')) toggleMenu();
+        if (mobileMenu.classList.contains('open')) setMenuState(false);
       });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        setMenuState(false);
+      }
     });
   }
 
@@ -46,6 +76,21 @@
       card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
     });
   });
+
+  // 2b. Subtle 3D Cube Stage Mouse Tilt (Desktop)
+  const cubeStage = document.querySelector('.cube-stage');
+  const cubeContainer = document.querySelector('.cube-container');
+  if (cubeStage && cubeContainer && window.matchMedia('(pointer: fine)').matches) {
+    cubeStage.addEventListener('mousemove', (e) => {
+      const rect = cubeStage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      cubeContainer.style.transform = `scale(1.04) rotateX(${(-y * 14).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg)`;
+    });
+    cubeStage.addEventListener('mouseleave', () => {
+      cubeContainer.style.transform = '';
+    });
+  }
 
   // 3. Scroll Reveal Observer
   const revealObserver = new IntersectionObserver(
@@ -60,6 +105,38 @@
   );
 
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+  // 3b. Metrics Count-Up Animation
+  const counterObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        if (Number.isNaN(target)) return;
+
+        const duration = 900;
+        const start = performance.now();
+        const tick = (now) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = `${prefix}${target}${suffix}`;
+          }
+        };
+        requestAnimationFrame(tick);
+        observer.unobserve(el);
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
 
   // 4. FAQ Accordion
   document.querySelectorAll('.faq-trigger').forEach((btn) => {
@@ -92,7 +169,7 @@
       'E-Commerce / Plataforma SaaS': { weeks: '4 – 8 semanas', deliverables: 'Catálogo, pagos/pedidos, usuarios y arquitectura escalable' }
     };
 
-    const updateEstimatorUI = () => {
+    const updateEstimatorUI = (animate = false) => {
       const info = estimations[state.type] || estimations['Sistema Web / Gestión a Medida'];
       if (summaryEl) {
         summaryEl.innerHTML = `
@@ -107,11 +184,17 @@
             </div>
           </div>
         `;
+        if (animate) {
+          summaryEl.classList.remove('summary-flash');
+          void summaryEl.offsetWidth;
+          summaryEl.classList.add('summary-flash');
+        }
       }
 
       const msg = `Hola equipo de Qubit, me interesa cotizar un proyecto:\n• Solución: ${state.type}\n• Etapa actual: ${state.stage}\n• Plazo deseado: ${state.timeline}\n¿Podemos conversar?`;
       if (waBtn) {
-        waBtn.href = `https://wa.me/${WHATSAPP_MAIN}?text=${encodeURIComponent(msg)}`;
+        const target = getRandomWhatsApp();
+        waBtn.href = `https://wa.me/${target.phone}?text=${encodeURIComponent(msg)}`;
       }
       if (formBtn) {
         const params = new URLSearchParams({
@@ -133,14 +216,14 @@
           .querySelectorAll(`.quote-chip[data-group="${group}"]`)
           .forEach((c) => c.classList.remove('selected'));
         chip.classList.add('selected');
-        updateEstimatorUI();
+        updateEstimatorUI(true);
       });
     });
 
-    updateEstimatorUI();
+    updateEstimatorUI(false);
   }
 
-  // 6. Contact Form Submission -> Local Server Backend (api/contact.php)
+  // 6. Contact Form Submission -> Direct WhatsApp (1-Click) + Optional Background Log
   const form = document.getElementById('contact-form');
   if (form) {
     const params = new URLSearchParams(window.location.search);
@@ -164,65 +247,48 @@
     }
 
     const feedbackBox = document.getElementById('form-feedback');
-    const submitBtn = form.querySelector('button[type="submit"]');
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!submitBtn) return;
 
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
 
-      const originalHTML = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Enviando...</span>';
-      submitBtn.disabled = true;
-      submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+      const lines = [
+        `Hola Qubit, soy *${payload.name || ''}*${payload.company ? ` (${payload.company})` : ''}.`,
+        `• *Servicio:* ${payload.service || 'Desarrollo a medida'}`,
+        `• *Correo:* ${payload.email || ''}`,
+        payload.phone ? `• *Teléfono:* ${payload.phone}` : null,
+        `• *Requerimiento:* ${payload.message || ''}`
+      ].filter(Boolean);
 
-      const waText = `Hola Qubit, soy ${payload.name || ''}${payload.company ? ' (' + payload.company + ')' : ''}.\n• Servicio: ${payload.service || 'Desarrollo a medida'}\n• Correo: ${payload.email || ''}\n• Requerimiento: ${payload.message || ''}`;
-      const waUrl = `https://wa.me/${WHATSAPP_MAIN}?text=${encodeURIComponent(waText)}`;
+      const target = getRandomWhatsApp();
+      const waUrl = `https://wa.me/${target.phone}?text=${encodeURIComponent(lines.join('\n'))}`;
 
-      try {
-        const res = await fetch('api/contact.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+      // Open WhatsApp synchronously on user click so browsers don't block it
+      window.open(waUrl, '_blank', 'noopener');
 
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || 'Error al registrar solicitud');
-        }
+      // Optional silent background log if PHP backend is available
+      fetch('api/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ ...payload, assigned_to: target.name }),
+        keepalive: true
+      }).catch(() => {});
 
-        form.reset();
-        if (feedbackBox) {
-          feedbackBox.className = 'mt-6 p-5 border border-zinc-700 rounded-2xl bg-zinc-900/80 text-zinc-200 space-y-3';
-          feedbackBox.innerHTML = `
-            <div class="flex items-center gap-2 font-semibold text-white">
-              <i class="fa-solid fa-circle-check"></i>
-              <span>¡Solicitud registrada con éxito! (Ticket #${data.id || 'QB'})</span>
-            </div>
-            <p class="text-xs md:text-sm text-zinc-400">También puedes continuar directamente por WhatsApp con tu resumen pre-cargado:</p>
-            <a href="${waUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs md:text-sm hover:bg-zinc-200 transition">
-              <i class="fa-brands fa-whatsapp text-base"></i>
-              <span>Continuar por WhatsApp</span>
-            </a>
-          `;
-        }
-      } catch (err) {
-        if (feedbackBox) {
-          feedbackBox.className = 'mt-6 p-5 border border-zinc-700 rounded-2xl bg-zinc-900/80 text-zinc-200 space-y-3';
-          feedbackBox.innerHTML = `
-            <p class="text-sm text-zinc-300">Envía tu requerimiento directamente a nuestro WhatsApp:</p>
-            <a href="${waUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
-              <i class="fa-brands fa-whatsapp text-base"></i>
-              <span>Enviar por WhatsApp</span>
-            </a>
-          `;
-        }
-      } finally {
-        submitBtn.innerHTML = originalHTML;
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+      form.reset();
+
+      if (feedbackBox) {
+        feedbackBox.className = 'mt-6 p-4 border border-zinc-700 rounded-2xl bg-zinc-900/80 text-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 summary-flash';
+        feedbackBox.innerHTML = `
+          <div class="flex items-center gap-2.5 text-sm font-medium text-white">
+            <i class="fa-solid fa-circle-check text-white"></i>
+            <span>Abriendo WhatsApp con ${target.name}...</span>
+          </div>
+          <a href="${waUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-zinc-300 hover:text-white underline shrink-0">
+            Si no abrió, haz clic aquí →
+          </a>
+        `;
       }
     });
   }
@@ -230,15 +296,16 @@
   // 7. Back to Top
   const backToTopBtn = document.getElementById('back-to-top');
   if (backToTopBtn) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 400) {
-        backToTopBtn.classList.remove('scale-0');
-        backToTopBtn.classList.add('scale-100');
-      } else {
-        backToTopBtn.classList.remove('scale-100');
-        backToTopBtn.classList.add('scale-0');
-      }
-    });
+    const toggleBackToTop = () => {
+      const visible = window.scrollY > 400;
+      backToTopBtn.classList.toggle('scale-100', visible);
+      backToTopBtn.classList.toggle('opacity-100', visible);
+      backToTopBtn.classList.toggle('scale-0', !visible);
+      backToTopBtn.classList.toggle('opacity-0', !visible);
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
