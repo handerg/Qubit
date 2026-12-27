@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="antialiased relative selection:bg-white selection:text-black flex flex-col min-h-screen">
 
@@ -84,10 +84,21 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal">
+        <div class="glass-card group p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal">
           <div class="space-y-6">
             <div class="flex items-center justify-between">
-              <div class="text-3xl text-white"><i class="fa-solid fa-laptop-code drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]"></i></div>
+              <div class="w-14 h-14 rounded-2xl border border-white/15 bg-zinc-950/90 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_6px_20px_rgba(0,0,0,0.6)] group-hover:border-sky-400/50 group-hover:shadow-[inset_0_1px_0_rgba(56,189,248,0.2),0_0_24px_rgba(56,189,248,0.2)] transition-all duration-300">
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+                  <rect x="7" y="10" width="34" height="24" rx="3" fill="rgba(255,255,255,0.06)" stroke="#ffffff" stroke-width="1.8"/>
+                  <path d="M7 16.5H41" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+                  <circle cx="11.5" cy="13.2" r="1.1" fill="#ffffff"/>
+                  <circle cx="15" cy="13.2" r="1.1" fill="rgba(255,255,255,0.5)"/>
+                  <circle cx="18.5" cy="13.2" r="1.1" fill="#38bdf8"/>
+                  <path d="M18 22L14 25.5L18 29M30 22L34 25.5L30 29" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M25.5 21L22.5 30" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M16 39H32M24 34V39" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
               <span class="text-xs font-mono px-3 py-1 rounded-full border text-zinc-400" style="border-color: var(--line);">1 – 2 Semanas</span>
             </div>
             <div>
@@ -104,10 +115,22 @@
           <a href="contacto.html?service=Landing%20%2F%20Web%20Corporativa" class="mt-8 w-full py-3.5 rounded-full btn-outline text-center text-sm">Cotizar Sitio Web</a>
         </div>
 
-        <div class="glass-card glass-card-featured p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal delay-100">
+        <div class="glass-card group glass-card-featured p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal delay-100">
           <div class="space-y-6">
             <div class="flex items-center justify-between">
-              <div class="text-3xl text-white"><i class="fa-solid fa-server drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]"></i></div>
+              <div class="w-14 h-14 rounded-2xl border border-sky-400/30 bg-zinc-950/90 flex items-center justify-center shadow-[inset_0_1px_0_rgba(56,189,248,0.18),0_6px_20px_rgba(0,0,0,0.6)] group-hover:border-sky-400/60 group-hover:shadow-[inset_0_1px_0_rgba(56,189,248,0.25),0_0_26px_rgba(56,189,248,0.25)] transition-all duration-300">
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+                  <rect x="8" y="9" width="32" height="10" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="1.8"/>
+                  <rect x="8" y="23" width="32" height="10" rx="2.5" fill="rgba(255,255,255,0.04)" stroke="#ffffff" stroke-width="1.8"/>
+                  <circle cx="14" cy="14" r="1.8" fill="#38bdf8"/>
+                  <circle cx="14" cy="28" r="1.8" fill="#ffffff"/>
+                  <path d="M22 14H34M22 28H34" stroke="rgba(255,255,255,0.55)" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M24 33V39M14 39H34" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="14" cy="39" r="2" fill="#09090b" stroke="#ffffff" stroke-width="1.6"/>
+                  <circle cx="24" cy="39" r="2.2" fill="#38bdf8"/>
+                  <circle cx="34" cy="39" r="2" fill="#09090b" stroke="#ffffff" stroke-width="1.6"/>
+                </svg>
+              </div>
               <span class="text-xs font-mono px-3 py-1 rounded-full bg-white text-black font-semibold">Más Solicitado</span>
             </div>
             <div>
@@ -124,10 +147,23 @@
           <a href="contacto.html?service=Sistema%20Web%20%2F%20Gesti%C3%B3n%20a%20Medida" class="mt-8 w-full py-3.5 rounded-full btn-primary text-center text-sm">Solicitar Propuesta</a>
         </div>
 
-        <div class="glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal delay-200">
+        <div class="glass-card group p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal delay-200">
           <div class="space-y-6">
             <div class="flex items-center justify-between">
-              <div class="text-3xl text-white"><i class="fa-solid fa-brain drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]"></i></div>
+              <div class="w-14 h-14 rounded-2xl border border-white/15 bg-zinc-950/90 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_6px_20px_rgba(0,0,0,0.6)] group-hover:border-sky-400/50 group-hover:shadow-[inset_0_1px_0_rgba(56,189,248,0.2),0_0_24px_rgba(56,189,248,0.2)] transition-all duration-300">
+                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+                  <polygon points="24,8 37,15.5 37,32.5 24,40 11,32.5 11,15.5" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M24 8V18M24 30V40M11 15.5L19 20.5M29 27.5L37 32.5M37 15.5L29 20.5M19 27.5L11 32.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+                  <polygon points="24,18 29.5,21 29.5,27 24,30 18.5,27 18.5,21" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="24" cy="24" r="2.4" fill="#38bdf8"/>
+                  <circle cx="24" cy="8" r="2" fill="#ffffff"/>
+                  <circle cx="37" cy="15.5" r="2" fill="#ffffff"/>
+                  <circle cx="37" cy="32.5" r="2" fill="#ffffff"/>
+                  <circle cx="24" cy="40" r="2" fill="#ffffff"/>
+                  <circle cx="11" cy="32.5" r="2" fill="#ffffff"/>
+                  <circle cx="11" cy="15.5" r="2" fill="#ffffff"/>
+                </svg>
+              </div>
               <span class="text-xs font-mono px-3 py-1 rounded-full border text-zinc-400" style="border-color: var(--line);">IA &amp; Linux</span>
             </div>
             <div>

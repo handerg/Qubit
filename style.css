@@ -8,6 +8,8 @@
   --line-hover: #4a4a4a;
   --text: #ffffff;
   --text-muted: #999999;
+  --accent: #38bdf8;
+  --accent-rgb: 56, 189, 248;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -23,7 +25,7 @@ html {
 body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.055), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(var(--accent-rgb), 0.085), transparent 70%),
     url("data:image/svg+xml,%3Csvg viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M -100 100 L 100 100 L 150 150 L 350 150' /%3E%3Ccircle cx='353' cy='150' r='4' fill='rgba(255,255,255,0.4)' stroke='none' /%3E%3Cpath d='M -100 120 L 80 120 L 120 160 L 280 160' /%3E%3Ccircle cx='283' cy='160' r='3' fill='rgba(255,255,255,0.2)' stroke='none' /%3E%3Cpath d='M -100 140 L 60 140 L 90 170 L 400 170' /%3E%3Ccircle cx='403' cy='170' r='4' fill='rgba(255,255,255,0.7)' stroke='none' /%3E%3Cpath d='M -100 200 L 120 200 L 160 160' /%3E%3Cpath d='M -100 250 L 150 250 L 200 200 L 450 200' /%3E%3Ccircle cx='453' cy='200' r='3' fill='rgba(255,255,255,0.5)' stroke='none' /%3E%3Cpath d='M -100 300 L 200 300 L 250 250 L 500 250' /%3E%3Ccircle cx='503' cy='250' r='3' fill='rgba(255,255,255,0.3)' stroke='none' /%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 700 100 L 500 100 L 450 150 L 250 150' /%3E%3Ccircle cx='247' cy='150' r='4' fill='rgba(255,255,255,0.4)' stroke='none' /%3E%3Cpath d='M 700 120 L 520 120 L 480 160 L 320 160' /%3E%3Ccircle cx='317' cy='160' r='3' fill='rgba(255,255,255,0.2)' stroke='none' /%3E%3Cpath d='M 700 140 L 540 140 L 510 170 L 200 170' /%3E%3Ccircle cx='197' cy='170' r='4' fill='rgba(255,255,255,0.7)' stroke='none' /%3E%3Cpath d='M 700 250 L 450 250 L 400 300 L 150 300' /%3E%3Ccircle cx='147' cy='300' r='3' fill='rgba(255,255,255,0.5)' stroke='none' /%3E%3Cpath d='M 700 400 L 400 400 L 350 450 L 100 450' /%3E%3Ccircle cx='97' cy='450' r='3' fill='rgba(255,255,255,0.3)' stroke='none' /%3E%3C/svg%3E");
   background-position: top center, left 5%, right 60%;
@@ -60,8 +62,8 @@ h1, h2, h3, h4, h5, h6, .font-display {
   left: 0;
   height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), #ffffff);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.45), var(--accent), #ffffff);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.65);
   z-index: 60;
   pointer-events: none;
   transition: width 0.08s linear;
@@ -93,7 +95,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
   background: #ffffff;
 }
 
-.orb-1 { width: 50vw; height: 50vw; max-width: 600px; max-height: 600px; top: -10%; left: -10%; opacity: 0.045; animation: float 8s ease-in-out infinite; }
+.orb-1 { width: 50vw; height: 50vw; max-width: 600px; max-height: 600px; top: -10%; left: -10%; opacity: 0.065; background: var(--accent); animation: float 8s ease-in-out infinite; }
 .orb-2 { width: 60vw; height: 60vw; max-width: 700px; max-height: 700px; bottom: 10%; right: -20%; opacity: 0.035; animation: float 10s ease-in-out 3s infinite; }
 
 /* Glassmorphism Header & Cards */
@@ -124,7 +126,8 @@ h1, h2, h3, h4, h5, h6, .font-display {
   bottom: -2px;
   width: 100%;
   height: 1.5px;
-  background: #ffffff;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.65);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.3s var(--ease-out-expo);
@@ -159,7 +162,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
   inset: 0;
   background: radial-gradient(
     460px circle at var(--mouse-x, 50%) var(--mouse-y, -200px),
-    rgba(255, 255, 255, 0.085),
+    rgba(var(--accent-rgb), 0.095),
     transparent 45%
   );
   opacity: 0;
@@ -179,12 +182,12 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 .glass-card:hover {
   background: linear-gradient(180deg, rgba(28, 28, 28, 0.78) 0%, rgba(16, 16, 16, 0.72) 100%);
-  border-color: var(--line-hover);
+  border-color: rgba(var(--accent-rgb), 0.32);
   transform: translateY(-6px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 28px 55px -15px rgba(0, 0, 0, 0.95),
-    0 0 24px -8px rgba(255, 255, 255, 0.08);
+    0 0 28px -8px rgba(var(--accent-rgb), 0.14);
 }
 
 .glass-card-featured {
@@ -345,7 +348,7 @@ textarea:focus-visible {
   width: 320px;
   height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.09) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 72%);
   filter: blur(22px);
   pointer-events: none;
   animation: cubePulse 6s ease-in-out infinite;
@@ -407,9 +410,9 @@ textarea:focus-visible {
   position: absolute;
   width: 92px;
   height: 92px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(165, 190, 210, 0.42);
+  background: rgba(148, 175, 198, 0.045);
+  box-shadow: inset 0 0 20px rgba(165, 190, 210, 0.1);
 }
 
 .cube-core-front  { transform: translateZ(46px); }
@@ -471,11 +474,11 @@ textarea:focus-visible {
 }
 
 .quote-chip.selected {
-  border-color: #ffffff;
+  border-color: var(--accent);
   background: #ffffff;
   color: #000000;
   font-weight: 600;
-  box-shadow: 0 0 24px rgba(255, 255, 255, 0.2), 0 8px 18px -6px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.26), 0 8px 18px -6px rgba(0, 0, 0, 0.65);
 }
 
 @keyframes summaryFlash {
@@ -543,6 +546,69 @@ textarea:focus-visible {
   border-color: #888 !important;
   background: rgba(22, 22, 22, 0.98) !important;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07), 0 0 24px rgba(255, 255, 255, 0.06);
+}
+
+/* Team Personal Signature Themes */
+.team-card-diego {
+  border-color: rgba(56, 189, 248, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(56, 189, 248, 0.22),
+    0 18px 42px -15px rgba(0, 0, 0, 0.88),
+    0 0 32px -14px rgba(56, 189, 248, 0.22);
+}
+
+.team-card-diego::before {
+  background: radial-gradient(
+    460px circle at var(--mouse-x, 50%) var(--mouse-y, -200px),
+    rgba(56, 189, 248, 0.12),
+    transparent 45%
+  );
+}
+
+.team-card-diego:hover {
+  border-color: rgba(56, 189, 248, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(56, 189, 248, 0.35),
+    0 28px 55px -15px rgba(0, 0, 0, 0.95),
+    0 0 36px -8px rgba(56, 189, 248, 0.28);
+}
+
+.team-card-diego .skill-tag:hover {
+  border-color: #38bdf8;
+  background: #38bdf8;
+  color: #000000;
+  box-shadow: 0 6px 16px -4px rgba(56, 189, 248, 0.35);
+}
+
+.team-card-hander {
+  border-color: rgba(52, 211, 153, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(52, 211, 153, 0.22),
+    0 18px 42px -15px rgba(0, 0, 0, 0.88),
+    0 0 32px -14px rgba(52, 211, 153, 0.22);
+}
+
+.team-card-hander::before {
+  background: radial-gradient(
+    460px circle at var(--mouse-x, 50%) var(--mouse-y, -200px),
+    rgba(52, 211, 153, 0.12),
+    transparent 45%
+  );
+}
+
+.team-card-hander:hover {
+  border-color: rgba(52, 211, 153, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(52, 211, 153, 0.35),
+    0 28px 55px -15px rgba(0, 0, 0, 0.95),
+    0 0 36px -8px rgba(52, 211, 153, 0.28);
+}
+
+.team-card-hander .skill-tag:hover {
+  border-color: #34d399;
+  background: #34d399;
+  color: #000000;
+  box-shadow: 0 6px 16px -4px rgba(52, 211, 153, 0.35);
 }
 
 /* Reduced Motion Support */

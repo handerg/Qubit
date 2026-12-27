@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="antialiased relative selection:bg-white selection:text-black flex flex-col min-h-screen">
 
@@ -81,36 +81,41 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
         <!-- Diego Blanco -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between reveal">
+        <div class="glass-card team-card-diego rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between reveal">
           <div class="space-y-6 md:space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-6 md:pb-8" style="border-color: var(--line);">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-6 md:pb-8 border-sky-400/20">
               <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-white text-black font-display font-bold text-base flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(255,255,255,0.18)]">DB</div>
+                <div class="w-12 h-12 rounded-2xl bg-sky-400 text-black font-display font-bold text-base flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(56,189,248,0.45)]">DB</div>
                 <div>
-                  <h3 class="text-2xl md:text-3xl font-bold font-display">Diego Blanco</h3>
-                  <p class="text-xs md:text-sm text-zinc-400 mt-1">Co-Founder • Ing. Informática (U.G.M.A.)</p>
+                  <h3 class="text-2xl md:text-3xl font-bold font-display text-white">Diego Blanco</h3>
+                  <p class="text-xs md:text-sm text-sky-300/80 mt-1">Co-Founder • Ing. Informática (U.G.M.A.)</p>
                 </div>
               </div>
-              <span class="px-4 py-2 border rounded-full text-[10px] sm:text-xs font-mono font-medium self-start sm:self-auto" style="border-color: var(--line); background: #000;">Backend / Systems</span>
+              <span class="px-4 py-2 border border-sky-400/40 bg-sky-400/10 text-sky-300 rounded-full text-[10px] sm:text-xs font-mono font-medium self-start sm:self-auto">Backend / Systems</span>
             </div>
 
             <p class="text-sm md:text-base text-zinc-300 leading-relaxed font-light">
-              Enfocado en arquitectura de sistemas, modelado eficiente de bases de datos relacionales y compromiso absoluto con la calidad, seguridad y estabilidad del código.
+              Especialista en arquitectura de sistemas, diseño y optimización de bases de datos relacionales, desarrollo móvil y de escritorio, e integración de modelos de visión por computadora. Comprometido con la eficiencia, seguridad y estabilidad del código.
             </p>
 
             <div class="space-y-4">
-              <h4 class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-zinc-500">Proyectos Clave</h4>
+              <h4 class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-sky-400/80">Proyectos Clave</h4>
               <ul class="space-y-3 text-xs md:text-sm text-zinc-400">
                 <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
-                  <span>Portal web institucional U.E.N. Oscar Luis Perfetti.</span>
+                  <i class="fa-solid fa-arrow-right text-sky-400 mt-1"></i>
+                  <span>
+                    <a href="https://oscarluisperfetti.site/" target="_blank" rel="noopener" class="text-white hover:text-sky-300 hover:underline inline-flex items-center gap-1.5 font-medium transition-colors">
+                      <span>Portal web institucional U.E.N. Oscar Luis Perfetti</span>
+                      <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-sky-400"></i>
+                    </a>.
+                  </span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <i class="fa-solid fa-arrow-right text-sky-400 mt-1"></i>
                   <span>Software de gestión y registro de expoferias (Python / MySQL).</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <i class="fa-solid fa-arrow-right text-sky-400 mt-1"></i>
                   <span>Simulación y lógica de control industrial avanzado (C/C++).</span>
                 </li>
               </ul>
@@ -119,34 +124,38 @@
             <div class="pt-2 flex flex-wrap gap-2">
               <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Python</span>
               <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">C/C++</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">JavaScript</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Kotlin / Android</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Qt</span>
               <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">MySQL</span>
               <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">HTML/CSS</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">YOLO &amp; Roboflow</span>
               <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Figma</span>
             </div>
           </div>
 
-          <div class="pt-6 md:pt-8 mt-6 md:mt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs md:text-sm text-zinc-400" style="border-color: var(--line);">
-            <a href="https://wa.me/584249056422" target="_blank" rel="noopener" class="text-white font-medium hover:underline flex items-center gap-2">
+          <div class="pt-6 md:pt-8 mt-6 md:mt-8 border-t border-sky-400/20 flex flex-wrap items-center justify-between gap-4 text-xs md:text-sm text-zinc-400">
+            <a href="https://wa.me/584249056422" target="_blank" rel="noopener" class="text-sky-300 font-medium hover:text-sky-200 hover:underline flex items-center gap-2 transition-colors">
               <i class="fa-brands fa-whatsapp"></i> +58 424-9056422
             </a>
-            <a href="mailto:diegoblancogt4@gmail.com" class="text-zinc-300 hover:text-white flex items-center gap-2">
+            <a href="mailto:diegoblancogt4@gmail.com" class="text-zinc-300 hover:text-sky-300 flex items-center gap-2 transition-colors">
               <i class="fa-regular fa-envelope"></i> diegoblancogt4@gmail.com
             </a>
           </div>
         </div>
 
         <!-- Hander Gonzalez -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between reveal delay-200">
+        <div class="glass-card team-card-hander rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between reveal delay-200">
           <div class="space-y-6 md:space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-6 md:pb-8" style="border-color: var(--line);">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-6 md:pb-8 border-emerald-400/20">
               <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-white text-black font-display font-bold text-base flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(255,255,255,0.18)]">HG</div>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-400 text-black font-display font-bold text-base flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(52,211,153,0.45)]">HG</div>
                 <div>
-                  <h3 class="text-2xl md:text-3xl font-bold font-display">Hander Gonzalez</h3>
-                  <p class="text-xs md:text-sm text-zinc-400 mt-1">Co-Founder • Ing. Informática (U.G.M.A.)</p>
+                  <h3 class="text-2xl md:text-3xl font-bold font-display text-white">Hander Gonzalez</h3>
+                  <p class="text-xs md:text-sm text-emerald-300/80 mt-1">Co-Founder • Ing. Informática (U.G.M.A.)</p>
                 </div>
               </div>
-              <span class="px-4 py-2 border rounded-full text-[10px] sm:text-xs font-mono font-medium self-start sm:self-auto" style="border-color: var(--line); background: #000;">Full Stack / IA</span>
+              <span class="px-4 py-2 border border-emerald-400/40 bg-emerald-400/10 text-emerald-300 rounded-full text-[10px] sm:text-xs font-mono font-medium self-start sm:self-auto">Full Stack / IA</span>
             </div>
 
             <p class="text-sm md:text-base text-zinc-300 leading-relaxed font-light">
@@ -154,18 +163,18 @@
             </p>
 
             <div class="space-y-4">
-              <h4 class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-zinc-500">Proyectos Clave</h4>
+              <h4 class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-emerald-400/80">Proyectos Clave</h4>
               <ul class="space-y-3 text-xs md:text-sm text-zinc-400">
                 <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <i class="fa-solid fa-arrow-right text-emerald-400 mt-1"></i>
                   <span>Plataforma corporativa de operaciones y permisos industriales (Laravel / Vue 3 / PostgreSQL).</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <i class="fa-solid fa-arrow-right text-emerald-400 mt-1"></i>
                   <span>Sistema web integral para clínica médica (React).</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <i class="fa-solid fa-arrow-right text-emerald-400 mt-1"></i>
                   <span>Gestión de flota de camiones recolectores y buscadores web.</span>
                 </li>
               </ul>
@@ -180,11 +189,11 @@
             </div>
           </div>
 
-          <div class="pt-6 md:pt-8 mt-6 md:mt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs md:text-sm text-zinc-400" style="border-color: var(--line);">
-            <a href="https://wa.me/584125855123" target="_blank" rel="noopener" class="text-white font-medium hover:underline flex items-center gap-2">
+          <div class="pt-6 md:pt-8 mt-6 md:mt-8 border-t border-emerald-400/20 flex flex-wrap items-center justify-between gap-4 text-xs md:text-sm text-zinc-400">
+            <a href="https://wa.me/584125855123" target="_blank" rel="noopener" class="text-emerald-300 font-medium hover:text-emerald-200 hover:underline flex items-center gap-2 transition-colors">
               <i class="fa-brands fa-whatsapp"></i> +58 412-5855123
             </a>
-            <a href="mailto:handerg2005@gmail.com" class="text-zinc-300 hover:text-white flex items-center gap-2">
+            <a href="mailto:handerg2005@gmail.com" class="text-zinc-300 hover:text-emerald-300 flex items-center gap-2 transition-colors">
               <i class="fa-regular fa-envelope"></i> handerg2005@gmail.com
             </a>
           </div>
