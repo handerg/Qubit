@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qubit | Nuestro Equipo</title>
+  <meta name="description" content="Conoce a los creadores de Qubit: Hander Gonzalez y Diego Blanco.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased relative selection:bg-white selection:text-black flex flex-col min-h-screen">
+
+  <div class="grain"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <header class="fixed top-0 left-0 w-full z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group z-50">
+        <div class="relative mt-1 w-10 h-10 flex items-center justify-center group z-50">
+          <svg class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[80px] h-[80px] pointer-events-none z-0 opacity-40 transition-all duration-700 group-hover:scale-110 group-hover:opacity-100" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 50 25 L 50 15 L 65 15" /><circle cx="65" cy="15" r="3" fill="white" stroke="none" />
+            <path d="M 75 50 L 85 50 L 85 65" /><circle cx="85" cy="65" r="3" fill="white" stroke="none" />
+            <path d="M 25 50 L 15 50 L 15 35" /><circle cx="15" cy="35" r="3" fill="white" stroke="none" />
+            <path d="M 50 75 L 50 85 L 35 85" /><circle cx="35" cy="85" r="3" fill="white" stroke="none" />
+            <path d="M 68 68 L 80 80 L 90 80" /><circle cx="90" cy="80" r="3" fill="white" stroke="none" />
+          </svg>
+          <div class="w-10 h-10 flex items-center justify-center relative logo-cube z-10 drop-shadow-[0_0_10px_rgba(0,0,0,1)]">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="#0a0a0a" />
+              <line x1="50" y1="50" x2="50" y2="10" /><line x1="50" y1="50" x2="85" y2="70" /><line x1="50" y1="50" x2="15" y2="70" />
+              <circle cx="50" cy="10" r="6" fill="white" stroke="none"/><circle cx="85" cy="30" r="6" fill="white" stroke="none"/><circle cx="85" cy="70" r="6" fill="white" stroke="none"/><circle cx="50" cy="90" r="6" fill="white" stroke="none"/><circle cx="15" cy="70" r="6" fill="white" stroke="none"/><circle cx="15" cy="30" r="6" fill="white" stroke="none"/>
+              <g class="logo-inner" style="transform-origin: 50px 50px;"><circle cx="50" cy="50" r="8" fill="white" stroke="none"/></g>
+            </svg>
+          </div>
+        </div>
+        <span class="text-2xl font-bold tracking-widest uppercase font-display">Qubit</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="index.html" class="hover:text-white transition-colors duration-300">Inicio</a>
+        <a href="servicios.html" class="hover:text-white transition-colors duration-300">Servicios</a>
+        <a href="index.html#portafolio" class="hover:text-white transition-colors duration-300">Proyectos</a>
+        <a href="nosotros.html" class="hover:text-white transition-colors duration-300">Nosotros</a>
+        <a href="equipo.html" class="text-white transition-colors duration-300">Equipo</a>
+        <a href="contacto.html" class="px-6 py-2.5 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-transform hover:scale-105 duration-300">Contáctanos</a>
+      </nav>
+
+      <button id="menu-btn" class="md:hidden text-2xl text-white focus:outline-none z-50 relative" aria-label="Toggle menu">
+        <div class="w-6 h-5 flex flex-col justify-between items-center overflow-hidden">
+          <span class="w-full h-[2px] bg-white transition-transform duration-300 origin-left"></span>
+          <span class="w-full h-[2px] bg-white transition-transform duration-300"></span>
+          <span class="w-full h-[2px] bg-white transition-transform duration-300 origin-left"></span>
+        </div>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="fixed inset-0 w-full h-screen glass flex flex-col items-center justify-center gap-8 z-40">
+      <a href="index.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Inicio</a>
+      <a href="servicios.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Servicios</a>
+      <a href="index.html#portafolio" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Proyectos</a>
+      <a href="nosotros.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Nosotros</a>
+      <a href="equipo.html" class="mobile-link text-3xl font-display font-medium text-white transition-colors">Equipo</a>
+      <a href="contacto.html" class="mobile-link text-xl text-black bg-white px-8 py-4 rounded-full font-semibold mt-4">Contáctanos</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-grow pt-32 pb-24 px-6">
+    <section class="max-w-7xl mx-auto w-full">
+      <div class="text-center max-w-3xl mx-auto space-y-4 md:space-y-6 mb-16 md:mb-20 reveal">
+        <h1 class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold text-zinc-500">Talento &amp; Liderazgo</h1>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-display text-gradient">Conoce a los creadores</h2>
+        <p class="text-sm md:text-lg text-zinc-400 font-light">Cofundadores en Ingeniería Informática (U.G.M.A.) con experiencia comprobada construyendo soluciones escalables.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
+        <!-- Diego Blanco -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between reveal">
+          <div class="space-y-6 md:space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-6 md:pb-8" style="border-color: var(--line);">
+              <div>
+                <h3 class="text-2xl md:text-3xl font-bold font-display">Diego Blanco</h3>
+                <p class="text-xs md:text-sm text-zinc-400 mt-2">Co-Founder • Ing. Informática (U.G.M.A.)</p>
+              </div>
+              <span class="px-4 py-2 border rounded-full text-[10px] sm:text-xs font-mono font-medium self-start sm:self-auto" style="border-color: var(--line); background: #000;">Backend / Systems</span>
+            </div>
+
+            <p class="text-sm md:text-base text-zinc-300 leading-relaxed font-light">
+              Enfocado en arquitectura de sistemas, modelado eficiente de bases de datos relacionales y compromiso absoluto con la calidad, seguridad y estabilidad del código.
+            </p>
+
+            <div class="space-y-4">
+              <h4 class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-zinc-500">Proyectos Clave</h4>
+              <ul class="space-y-3 text-xs md:text-sm text-zinc-400">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <span>Portal web institucional U.E.N. Oscar Luis Perfetti.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <span>Software de gestión y registro de expoferias (Python / MySQL).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <span>Simulación y lógica de control industrial avanzado (C/C++).</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Python</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">C/C++</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">MySQL</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">HTML/CSS</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Figma</span>
+            </div>
+          </div>
+
+          <div class="pt-6 md:pt-8 mt-6 md:mt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs md:text-sm text-zinc-400" style="border-color: var(--line);">
+            <a href="https://wa.me/584249056422" target="_blank" rel="noopener" class="text-white font-medium hover:underline flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp"></i> +58 424-9056422
+            </a>
+            <a href="mailto:diegoblancogt4@gmail.com" class="text-zinc-300 hover:text-white flex items-center gap-2">
+              <i class="fa-regular fa-envelope"></i> diegoblancogt4@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Hander Gonzalez -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between reveal delay-200">
+          <div class="space-y-6 md:space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-6 md:pb-8" style="border-color: var(--line);">
+              <div>
+                <h3 class="text-2xl md:text-3xl font-bold font-display">Hander Gonzalez</h3>
+                <p class="text-xs md:text-sm text-zinc-400 mt-2">Co-Founder • Ing. Informática (U.G.M.A.)</p>
+              </div>
+              <span class="px-4 py-2 border rounded-full text-[10px] sm:text-xs font-mono font-medium self-start sm:self-auto" style="border-color: var(--line); background: #000;">Full Stack / IA</span>
+            </div>
+
+            <p class="text-sm md:text-base text-zinc-300 leading-relaxed font-light">
+              Orientado al desarrollo Full-Stack ágil, despliegue en servidores Linux e integración de Inteligencia Artificial para crear plataformas corporativas e interfaces de alto impacto.
+            </p>
+
+            <div class="space-y-4">
+              <h4 class="text-[10px] md:text-xs uppercase tracking-widest font-bold text-zinc-500">Proyectos Clave</h4>
+              <ul class="space-y-3 text-xs md:text-sm text-zinc-400">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <span>Plataforma corporativa de operaciones y permisos industriales (Laravel / Vue 3 / PostgreSQL).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <span>Sistema web integral para clínica médica (React).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-arrow-right text-white mt-1"></i>
+                  <span>Gestión de flota de camiones recolectores y buscadores web.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">React / Vue 3</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Laravel / PHP</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">PostgreSQL / MySQL</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Python &amp; IA</span>
+              <span class="px-3 py-1.5 text-[10px] md:text-xs rounded-md skill-tag font-mono">Linux</span>
+            </div>
+          </div>
+
+          <div class="pt-6 md:pt-8 mt-6 md:mt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs md:text-sm text-zinc-400" style="border-color: var(--line);">
+            <a href="https://wa.me/584125855123" target="_blank" rel="noopener" class="text-white font-medium hover:underline flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp"></i> +58 412-5855123
+            </a>
+            <a href="mailto:handerg2005@gmail.com" class="text-zinc-300 hover:text-white flex items-center gap-2">
+              <i class="fa-regular fa-envelope"></i> handerg2005@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 md:py-10 border-t relative z-10 mt-auto" style="border-color: var(--line); background: var(--bg-glass);">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="flex items-center justify-center md:justify-start gap-3">
+        <img src="favicon.svg" alt="Qubit" class="w-6 h-6">
+        <span class="text-white font-bold tracking-widest font-display text-sm uppercase">Qubit Corp</span>
+      </div>
+      <p class="text-zinc-500 text-xs md:text-sm">&copy; 2026 Qubit. Todos los derechos reservados.</p>
+      <div class="flex gap-6 text-lg text-zinc-500 justify-center">
+        <a href="https://wa.me/584125855123" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:handerg2005@gmail.com" class="hover:text-white transition-colors"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/584125855123?text=Hola%20equipo%20de%20Qubit%2C%20quisiera%20cotizar%20un%20proyecto." target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(255,255,255,0.28)] transition-transform duration-300 z-50 hover:bg-zinc-200 hover:scale-110">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>

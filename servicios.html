@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qubit | Servicios</title>
+  <meta name="description" content="Servicios de desarrollo de software, automatización e Inteligencia Artificial que ofrece Qubit.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased relative selection:bg-white selection:text-black flex flex-col min-h-screen">
+
+  <div class="grain"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <header class="fixed top-0 left-0 w-full z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group z-50">
+        <div class="relative mt-1 w-10 h-10 flex items-center justify-center group z-50">
+          <svg class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[80px] h-[80px] pointer-events-none z-0 opacity-40 transition-all duration-700 group-hover:scale-110 group-hover:opacity-100" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 50 25 L 50 15 L 65 15" /><circle cx="65" cy="15" r="3" fill="white" stroke="none" />
+            <path d="M 75 50 L 85 50 L 85 65" /><circle cx="85" cy="65" r="3" fill="white" stroke="none" />
+            <path d="M 25 50 L 15 50 L 15 35" /><circle cx="15" cy="35" r="3" fill="white" stroke="none" />
+            <path d="M 50 75 L 50 85 L 35 85" /><circle cx="35" cy="85" r="3" fill="white" stroke="none" />
+            <path d="M 68 68 L 80 80 L 90 80" /><circle cx="90" cy="80" r="3" fill="white" stroke="none" />
+          </svg>
+          <div class="w-10 h-10 flex items-center justify-center relative logo-cube z-10 drop-shadow-[0_0_10px_rgba(0,0,0,1)]">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="#0a0a0a" />
+              <line x1="50" y1="50" x2="50" y2="10" /><line x1="50" y1="50" x2="85" y2="70" /><line x1="50" y1="50" x2="15" y2="70" />
+              <circle cx="50" cy="10" r="6" fill="white" stroke="none"/><circle cx="85" cy="30" r="6" fill="white" stroke="none"/><circle cx="85" cy="70" r="6" fill="white" stroke="none"/><circle cx="50" cy="90" r="6" fill="white" stroke="none"/><circle cx="15" cy="70" r="6" fill="white" stroke="none"/><circle cx="15" cy="30" r="6" fill="white" stroke="none"/>
+              <g class="logo-inner" style="transform-origin: 50px 50px;"><circle cx="50" cy="50" r="8" fill="white" stroke="none"/></g>
+            </svg>
+          </div>
+        </div>
+        <span class="text-2xl font-bold tracking-widest uppercase font-display">Qubit</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="index.html" class="hover:text-white transition-colors duration-300">Inicio</a>
+        <a href="servicios.html" class="text-white transition-colors duration-300">Servicios</a>
+        <a href="index.html#portafolio" class="hover:text-white transition-colors duration-300">Proyectos</a>
+        <a href="nosotros.html" class="hover:text-white transition-colors duration-300">Nosotros</a>
+        <a href="equipo.html" class="hover:text-white transition-colors duration-300">Equipo</a>
+        <a href="contacto.html" class="px-6 py-2.5 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-transform hover:scale-105 duration-300">Contáctanos</a>
+      </nav>
+
+      <button id="menu-btn" class="md:hidden text-2xl text-white focus:outline-none z-50 relative" aria-label="Toggle menu">
+        <div class="w-6 h-5 flex flex-col justify-between items-center overflow-hidden">
+          <span class="w-full h-[2px] bg-white transition-transform duration-300 origin-left"></span>
+          <span class="w-full h-[2px] bg-white transition-transform duration-300"></span>
+          <span class="w-full h-[2px] bg-white transition-transform duration-300 origin-left"></span>
+        </div>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="fixed inset-0 w-full h-screen glass flex flex-col items-center justify-center gap-8 z-40">
+      <a href="index.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Inicio</a>
+      <a href="servicios.html" class="mobile-link text-3xl font-display font-medium text-white transition-colors">Servicios</a>
+      <a href="index.html#portafolio" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Proyectos</a>
+      <a href="nosotros.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Nosotros</a>
+      <a href="equipo.html" class="mobile-link text-3xl font-display font-medium text-zinc-300 hover:text-white transition-colors">Equipo</a>
+      <a href="contacto.html" class="mobile-link text-xl text-black bg-white px-8 py-4 rounded-full font-semibold mt-4">Contáctanos</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-grow pt-32 pb-24 px-6">
+    <section class="max-w-7xl mx-auto space-y-16">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 reveal">
+        <div class="max-w-2xl space-y-4">
+          <h1 class="text-xs md:text-sm uppercase tracking-[0.2em] font-bold text-zinc-500">Servicios</h1>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-display text-gradient">Expertise Tecnológica</h2>
+        </div>
+        <p class="text-sm md:text-base text-zinc-400 font-light max-w-sm md:text-right">
+          Stack completo para convertir necesidades operativas en productos digitales impecables.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="text-3xl text-white"><i class="fa-solid fa-laptop-code drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]"></i></div>
+              <span class="text-xs font-mono px-3 py-1 rounded-full border text-zinc-400" style="border-color: var(--line);">1 – 2 Semanas</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-display mb-2">Desarrollo Web</h3>
+              <p class="text-sm text-zinc-400 font-light leading-relaxed">Landing Pages, sitios corporativos y Single Page Applications pensadas para atraer clientes.</p>
+            </div>
+            <ul class="space-y-2.5 text-xs md:text-sm text-zinc-400">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Diseño UI/UX exclusivo y adaptable</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Optimización de carga y SEO técnico</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Integración directa con WhatsApp y formularios</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Dominio, servidor y certificado SSL</span></li>
+            </ul>
+          </div>
+          <a href="contacto.html?service=Landing%20%2F%20Web%20Corporativa" class="mt-8 w-full py-3.5 rounded-full btn-outline text-center text-sm">Cotizar Sitio Web</a>
+        </div>
+
+        <div class="glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal delay-100" style="border-color: #444;">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="text-3xl text-white"><i class="fa-solid fa-server drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]"></i></div>
+              <span class="text-xs font-mono px-3 py-1 rounded-full bg-white text-black font-semibold">Más Solicitado</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-display mb-2">Sistemas de Gestión</h3>
+              <p class="text-sm text-zinc-400 font-light leading-relaxed">Software administrativo, médico, logístico y control industrial adaptado a tu operación.</p>
+            </div>
+            <ul class="space-y-2.5 text-xs md:text-sm text-zinc-400">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Paneles administrativos en React / Vue + Laravel / Python</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Control granular de usuarios, áreas y roles (RBAC)</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Bases de datos PostgreSQL / MySQL optimizadas</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Reportes oficiales en PDF y auditoría de acciones</span></li>
+            </ul>
+          </div>
+          <a href="contacto.html?service=Sistema%20Web%20%2F%20Gesti%C3%B3n%20a%20Medida" class="mt-8 w-full py-3.5 rounded-full btn-primary text-center text-sm">Solicitar Propuesta</a>
+        </div>
+
+        <div class="glass-card p-8 md:p-10 rounded-3xl flex flex-col justify-between reveal delay-200">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="text-3xl text-white"><i class="fa-solid fa-brain drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]"></i></div>
+              <span class="text-xs font-mono px-3 py-1 rounded-full border text-zinc-400" style="border-color: var(--line);">IA &amp; Linux</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-display mb-2">Integración IA &amp; Cloud</h3>
+              <p class="text-sm text-zinc-400 font-light leading-relaxed">Automatización inteligente e infraestructura de servidores lista para producción 24/7.</p>
+            </div>
+            <ul class="space-y-2.5 text-xs md:text-sm text-zinc-400">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Asistentes y flujos con APIs de Inteligencia Artificial</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Automatización de reportes, correos y notificaciones</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Despliegue en servidores Linux Debian/Ubuntu y Docker</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-white mt-1"></i><span>Migración de sistemas antiguos a tecnologías modernas</span></li>
+            </ul>
+          </div>
+          <a href="contacto.html?service=Automatizaci%C3%B3n%20%26%20IA" class="mt-8 w-full py-3.5 rounded-full btn-outline text-center text-sm">Consultar Integración</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 md:py-10 border-t relative z-10 mt-auto" style="border-color: var(--line); background: var(--bg-glass);">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="flex items-center justify-center md:justify-start gap-3">
+        <img src="favicon.svg" alt="Qubit" class="w-6 h-6">
+        <span class="text-white font-bold tracking-widest font-display text-sm uppercase">Qubit Corp</span>
+      </div>
+      <p class="text-zinc-500 text-xs md:text-sm">&copy; 2026 Qubit. Todos los derechos reservados.</p>
+      <div class="flex gap-6 text-lg text-zinc-500 justify-center">
+        <a href="https://wa.me/584125855123" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:handerg2005@gmail.com" class="hover:text-white transition-colors"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/584125855123?text=Hola%20Qubit%2C%20me%20interesa%20cotizar%20un%20servicio." target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(255,255,255,0.28)] transition-transform duration-300 z-50 hover:bg-zinc-200 hover:scale-110">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>
